@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "sliding-window",
+  "title": "Sliding window",
+  "description": "One adjustable aluminium window for Blender, with one pane that slides open.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/sliding-window",
+  "tags": [
+    "aluminium",
+    "building",
+    "glass",
+    "house",
+    "modern",
+    "office",
+    "window"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
