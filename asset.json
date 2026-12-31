@@ -1,24 +1,74 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "sliding-window",
   "title": "Sliding window",
   "description": "One adjustable aluminium window for Blender, with one pane that slides open.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/sliding-window",
-  "tags": [
-    "aluminium",
-    "building",
-    "glass",
-    "house",
-    "modern",
-    "office",
-    "window"
-  ],
+  "tags": ["aluminium", "building", "glass", "house", "modern", "office", "window"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "window-1460", "name": "Window 1460", "offer": {"kind": "node_group", "name": "Sliding window"}, "settings": {"Seed": 1}},
+    {
+      "id": "window-1460-open",
+      "name": "Window 1460 open",
+      "offer": {"kind": "node_group", "name": "Sliding window"},
+      "settings": {"Seed": 2, "Open": 0.45}
+    },
+    {
+      "id": "window-910",
+      "name": "Window 910",
+      "offer": {"kind": "node_group", "name": "Sliding window"},
+      "settings": {"Seed": 3, "Width": 0.91, "Height": 0.91}
+    }
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Sliding window"}, "setting": "Open", "kind": "slide", "about": "The right pane"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Sliding window",
+        "kind": "node_group",
+        "file": "Sliding window.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 1.46, "min": 0.4, "max": 4.0},
+          {"name": "Height", "type": "number", "unit": "m", "default": 1.22, "min": 0.3, "max": 3.0},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.075, "min": 0.05, "max": 0.2},
+          {
+            "name": "Bar width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.042,
+            "min": 0.02,
+            "max": 0.1,
+            "description": "Of the frame and the panes"
+          },
+          {
+            "name": "Open",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How far the right pane has slid"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Frame", "Glass", "Seal", "Latch"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Sliding window", "kind": "object", "file": "Sliding window.blend"}
+    ]
   }
 }
